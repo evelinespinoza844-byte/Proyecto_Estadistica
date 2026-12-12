@@ -1,0 +1,696 @@
+
+\documentclass[12pt,letterpaper]{report}
+
+% -------------------------------------------------
+% PAQUETES
+% -------------------------------------------------
+\usepackage[spanish,mexico]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{left=2.7cm,right=2.7cm,top=2.5cm,bottom=2.5cm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue,
+    pdftitle={Análisis estadístico descriptivo mediante Python},
+    pdfauthor={Evelyn Espinoza Medina}
+}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{teal},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    breaklines=true,
+    frame=single,
+    showstringspaces=false,
+    tabsize=4
+}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\begin{document}
+
+% -------------------------------------------------
+% PORTADA
+% -------------------------------------------------
+\begin{titlepage}
+    \centering
+    {\Large Universidad Michoacana de San Nicolás de Hidalgo\par}
+    \vspace{2.5cm}
+    {\Huge\bfseries Análisis estadístico descriptivo mediante herramientas de programación en Python\par}
+    \vspace{1cm}
+    {\Large Proyecto de Estadística Descriptiva\par}
+    \vfill
+    \begin{flushleft}
+        \textbf{Asignatura:} Estadística Descriptiva\\[0.3cm]
+        \textbf{Profesor:} Dr. J. Jesús Rico Melgoza\\[0.3cm]
+        \textbf{Alumno:} Evelyn Espinoza Medina\\[0.3cm]
+        \textbf{Grupo:} 503\\[0.3cm]
+        \textbf{Fecha:} 15 de diciembre de 2026
+    \end{flushleft}
+    \vfill
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% -------------------------------------------------
+% CAPITULO 1
+% -------------------------------------------------
+\chapter{Introducción}
+
+La estadística descriptiva permite organizar, resumir y analizar un conjunto de datos mediante métodos numéricos y gráficos. Estas herramientas facilitan la interpretación de la información y permiten identificar características importantes de los datos estudiados.
+
+En este proyecto se utilizan herramientas de programación en Python para aplicar conceptos de estadística descriptiva. Se trabaja con una base de datos de 30 registros de estudiantes, considerando variables como las horas de estudio, el porcentaje de asistencia, las calificaciones y las tareas entregadas.
+
+El programa permite consultar los registros almacenados, agregar nuevos estudiantes e ingresar conjuntos de datos independientes para realizar cálculos. También permite seleccionar dos variables para estudiar su relación mediante medidas estadísticas y representaciones gráficas.
+
+% -------------------------------------------------
+% CAPITULO 2
+% -------------------------------------------------
+\chapter{Objetivos}
+
+\section{Objetivo general}
+Aplicar conceptos y herramientas de estadística descriptiva mediante el lenguaje de programación Python, con la finalidad de analizar, organizar e interpretar un conjunto de datos.
+
+\section{Objetivos específicos}
+\begin{itemize}
+    \item Calcular medidas de tendencia central y dispersión.
+    \item Representar los datos mediante diferentes gráficas.
+    \item Analizar la relación entre distintas variables.
+    \item Utilizar una base de datos para almacenar y consultar registros.
+    \item Permitir el ingreso de datos nuevos para realizar cálculos estadísticos.
+    \item Interpretar los resultados obtenidos mediante el programa.
+\end{itemize}
+
+% -------------------------------------------------
+% CAPITULO 3
+% -------------------------------------------------
+\chapter{Herramientas utilizadas}
+
+Para realizar el proyecto se utilizaron las siguientes herramientas:
+
+\begin{itemize}
+    \item \textbf{Python:} lenguaje de programación utilizado para desarrollar los procedimientos y cálculos estadísticos.
+    \item \textbf{SQLite:} sistema de base de datos utilizado para almacenar y consultar los registros de estudiantes.
+    \item \textbf{Matplotlib:} biblioteca utilizada para generar las representaciones gráficas.
+    \item \textbf{Visual Studio Code:} editor utilizado para escribir, organizar y ejecutar los archivos de Python.
+    \item \textbf{Overleaf:} plataforma utilizada para elaborar este informe mediante LaTeX.
+\end{itemize}
+
+% -------------------------------------------------
+% CAPITULO 4
+% -------------------------------------------------
+\chapter{Descripción de la base de datos}
+
+Para el desarrollo del proyecto se creó una base de datos con 30 registros de estudiantes. Cada registro contiene información relacionada con el desempeño académico.
+
+Las variables consideradas son:
+
+\begin{itemize}
+    \item \textbf{Estudiante:} nombre o identificador del registro.
+    \item \textbf{Horas de estudio:} cantidad de horas dedicadas al estudio.
+    \item \textbf{Asistencia:} porcentaje de asistencia.
+    \item \textbf{Calificación:} calificación obtenida.
+    \item \textbf{Tareas entregadas:} cantidad de tareas realizadas.
+\end{itemize}
+
+La base de datos permite agregar estudiantes y consultar los registros almacenados. Además, el programa ofrece dos formas de trabajar: utilizar datos guardados en la base de datos o ingresar datos independientes que se utilizan para los cálculos sin almacenarlos.
+
+\section{Organización del programa}
+
+El proyecto se divide en archivos de Python. Cada archivo contiene el procedimiento de un concepto estadístico y el archivo \texttt{menu.py} permite acceder a las diferentes opciones. La base de datos se encuentra en la carpeta \texttt{Datos} y los programas de cálculo en la carpeta \texttt{Codigos}.
+
+\section{Desarrollo de conceptos estadísticos}
+
+En los siguientes apartados se presenta la definición de cada concepto, su fórmula matemática, el procedimiento general y un ejemplo. Los ejemplos se muestran para explicar las operaciones matemáticas; los resultados del programa dependen de los datos que se seleccionen.
+
+% -------------------------------------------------
+% TENDENCIA CENTRAL
+% -------------------------------------------------
+\section{Medidas de tendencia central}
+
+Las medidas de tendencia central permiten identificar valores representativos de un conjunto de datos. En este proyecto se estudian la media, la mediana y la moda.
+
+\subsection{Media aritmética}
+
+La media aritmética es el promedio de un conjunto de datos. Se obtiene sumando todos los valores y dividiendo el resultado entre la cantidad total de observaciones.
+
+\textbf{Fórmula:}
+\[
+\bar{x}=\frac{\sum_{i=1}^{n}x_i}{n}
+\]
+
+Donde:
+\begin{itemize}
+    \item $\bar{x}$: media aritmética.
+    \item $x_i$: cada uno de los valores.
+    \item $n$: cantidad total de datos.
+    \item $\sum$: símbolo que indica la suma de los valores.
+\end{itemize}
+
+\textbf{Procedimiento:}
+\begin{enumerate}
+    \item Sumar todos los datos.
+    \item Contar la cantidad de observaciones.
+    \item Dividir la suma entre el número de datos.
+\end{enumerate}
+
+\textbf{Ejemplo:} Para los datos $4,6,8,10,12$:
+\[
+\bar{x}=\frac{4+6+8+10+12}{5}=\frac{40}{5}=8
+\]
+
+\textbf{Interpretación:} El promedio del conjunto es 8.
+
+\textbf{Archivo del programa:} \texttt{media.py}
+
+\\href{https://github.com/evelinespinoza844-byte/Proyecto_Estadistica/blob/main/media.py}{Ver código de media.py}
+
+\subsection{Mediana}
+
+La mediana es el valor central de un conjunto de datos ordenados de menor a mayor. Si la cantidad de datos es impar, se toma el valor central. Si es par, se calcula el promedio de los dos valores centrales.
+
+\textbf{Fórmulas:}
+
+Para una cantidad impar de datos:
+\[
+Me=x_{\left(\frac{n+1}{2}\right)}
+\]
+
+Para una cantidad par de datos:
+\[
+Me=\frac{x_{\left(\frac{n}{2}\right)}+
+x_{\left(\frac{n}{2}+1\right)}}{2}
+\]
+
+Donde $x_{(k)}$ representa el dato que ocupa la posición $k$ después de ordenar los valores.
+
+\textbf{Procedimiento:}
+\begin{enumerate}
+    \item Ordenar los datos de menor a mayor.
+    \item Identificar si la cantidad de datos es par o impar.
+    \item Aplicar la fórmula correspondiente.
+\end{enumerate}
+
+\textbf{Ejemplo:} Para los datos $3,5,7,9,11$, la cantidad es impar y el valor central es:
+\[
+Me=x_{\left(\frac{5+1}{2}\right)}=x_{(3)}=7
+\]
+
+\textbf{Interpretación:} La mediana es 7; hay dos datos menores y dos mayores.
+
+\textbf{Archivo del programa:} \texttt{mediana.py}
+
+\\href{https://github.com/evelinespinoza844-byte/Proyecto_Estadistica/blob/main/mediana.py}{Ver código de mediana.py}
+
+\subsection{Moda}
+
+La moda es el valor que aparece con mayor frecuencia en un conjunto de datos. Un conjunto puede tener una moda, más de una moda o no presentar una moda única.
+
+\textbf{Expresión:}
+\[
+Mo=x_i \quad \text{cuando} \quad
+f_i=\max(f_1,f_2,\ldots,f_k)
+\]
+
+Donde:
+\begin{itemize}
+    \item $Mo$: moda.
+    \item $x_i$: valor observado.
+    \item $f_i$: frecuencia absoluta del valor.
+\end{itemize}
+
+\textbf{Procedimiento:}
+\begin{enumerate}
+    \item Identificar los valores diferentes.
+    \item Contar cuántas veces aparece cada valor.
+    \item Comparar las frecuencias.
+    \item Identificar el valor o los valores con mayor frecuencia.
+\end{enumerate}
+
+\textbf{Ejemplo:} En el conjunto $2,3,3,5,5,5,7$, las frecuencias son: 2 aparece una vez, 3 aparece dos veces, 5 aparece tres veces y 7 aparece una vez. Por lo tanto:
+\[
+Mo=5
+\]
+
+\textbf{Interpretación:} El valor 5 es el más frecuente.
+
+\textbf{Archivo del programa:} \texttt{moda.py}
+
+\\href{https://github.com/evelinespinoza844-byte/Proyecto_Estadistica/blob/main/moda.py}{Ver código de moda.py}
+
+% -------------------------------------------------
+% DISPERSION
+% -------------------------------------------------
+\section{Medidas de dispersión}
+
+Las medidas de dispersión describen qué tan separados o concentrados se encuentran los datos respecto a un valor central. En este proyecto se consideran la varianza, la desviación estándar y la covarianza.
+
+\subsection{Varianza}
+
+La varianza mide el promedio de las diferencias cuadráticas entre cada dato y la media. Permite describir la variabilidad de un conjunto de observaciones.
+
+\textbf{Fórmulas:}
+
+Para una población:
+\[
+\sigma^2=\frac{\sum_{i=1}^{N}(x_i-\mu)^2}{N}
+\]
+
+Para una muestra:
+\[
+s^2=\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}
+\]
+
+Donde $\mu$ es la media poblacional, $\bar{x}$ es la media muestral, $N$ es el tamaño de la población y $n$ es el tamaño de la muestra.
+
+\textbf{Procedimiento:}
+\begin{enumerate}
+    \item Calcular la media.
+    \item Restar la media a cada dato.
+    \item Elevar cada diferencia al cuadrado.
+    \item Sumar los cuadrados obtenidos.
+    \item Dividir entre $N$ para población o entre $n-1$ para muestra.
+\end{enumerate}
+
+\textbf{Ejemplo:} Para $2,4,6,8$, la media es:
+\[
+\bar{x}=\frac{2+4+6+8}{4}=5
+\]
+La varianza poblacional es:
+\[
+\sigma^2=\frac{(2-5)^2+(4-5)^2+(6-5)^2+(8-5)^2}{4}
+\]
+\[
+\sigma^2=\frac{9+1+1+9}{4}=\frac{20}{4}=5
+\]
+
+\textbf{Interpretación:} La varianza poblacional es 5. Una varianza mayor representa una dispersión más alta respecto a la media.
+
+\textbf{Archivo del programa:} \texttt{varianza.py}
+
+\\href{https://github.com/evelinespinoza844-byte/Proyecto_Estadistica/blob/main/varianza.py}{Ver código de varianza.py}
+
+\subsection{Desviación estándar}
+
+La desviación estándar es la raíz cuadrada de la varianza. Expresa la dispersión de los datos en las mismas unidades de la variable original.
+
+\textbf{Fórmulas:}
+
+Para una población:
+\[
+\sigma=\sqrt{\frac{\sum_{i=1}^{N}(x_i-\mu)^2}{N}}
+\]
+
+Para una muestra:
+\[
+s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}
+\]
+
+\textbf{Procedimiento:}
+\begin{enumerate}
+    \item Calcular la media.
+    \item Obtener las diferencias entre cada dato y la media.
+    \item Elevar las diferencias al cuadrado y sumarlas.
+    \item Dividir por $N$ o por $n-1$, según corresponda.
+    \item Calcular la raíz cuadrada del resultado.
+\end{enumerate}
+
+\textbf{Ejemplo:} Para los datos $2,4,6,8$, la varianza poblacional es 5. Por lo tanto:
+\[
+\sigma=\sqrt{5}\approx 2.236
+\]
+
+\textbf{Interpretación:} La desviación estándar es aproximadamente 2.236 unidades. Describe qué tan dispersos se encuentran los valores respecto a la media.
+
+\textbf{Archivo del programa:} \texttt{desviacion.py}
+
+\\href{https://github.com/evelinespinoza844-byte/Proyecto_Estadistica/blob/main/desviacion.py}{Ver código de desviacion.py}
+
+\subsection{Covarianza}
+
+La covarianza mide cómo varían conjuntamente dos variables. Una covarianza positiva indica que tienden a aumentar o disminuir juntas; una negativa indica que tienden a moverse en sentidos opuestos. Su magnitud depende de las unidades de las variables.
+
+\textbf{Fórmulas:}
+
+Para una población:
+\[
+\operatorname{Cov}(X,Y)=
+\frac{\sum_{i=1}^{N}(x_i-\mu_X)(y_i-\mu_Y)}{N}
+\]
+
+Para una muestra:
+\[
+s_{XY}=
+\frac{\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}{n-1}
+\]
+
+\textbf{Procedimiento:}
+\begin{enumerate}
+    \item Calcular la media de $X$ y la media de $Y$.
+    \item Restar a cada observación la media de su variable.
+    \item Multiplicar las diferencias correspondientes de cada par.
+    \item Sumar los productos.
+    \item Dividir entre $N$ o entre $n-1$.
+\end{enumerate}
+
+\textbf{Ejemplo:} Sean $X=(1,2,3)$ y $Y=(2,4,6)$. Sus medias son $\bar{x}=2$ y $\bar{y}=4$:
+\[
+\operatorname{Cov}(X,Y)=
+\frac{(1-2)(2-4)+(2-2)(4-4)+(3-2)(6-4)}{3}
+\]
+\[
+\operatorname{Cov}(X,Y)=\frac{2+0+2}{3}
+=\frac{4}{3}\approx 1.333
+\]
+
+\textbf{Interpretación:} La covarianza es positiva, por lo que ambas variables presentan una tendencia a variar en el mismo sentido.
+
+\textbf{Archivo del programa:} \texttt{covarianza.py}
+
+\\href{https://github.com/evelinespinoza844-byte/Proyecto_Estadistica/blob/main/covarianza.py}{Ver código de covarianza.py}
+
+% -------------------------------------------------
+% REPRESENTACION GRAFICA
+% -------------------------------------------------
+\section{Representación gráfica}
+
+Las representaciones gráficas permiten observar de manera visual la distribución de los datos, comparar valores e identificar patrones.
+
+\subsection{Histograma}
+
+El histograma representa la distribución de frecuencias de una variable numérica mediante barras contiguas. Los datos se agrupan en intervalos y la altura de cada barra representa la frecuencia de observaciones dentro del intervalo.
+
+Cada barra representa un intervalo y su altura corresponde a la cantidad de observaciones que se encuentran dentro de él:
+\[
+f_j=\text{cantidad de datos que pertenecen al intervalo }j
+\]
+
+\textbf{Procedimiento:}
+\begin{enumerate}
+    \item Seleccionar la variable numérica.
+    \item Indicar la cantidad de intervalos o barras.
+    \item Agrupar los valores en intervalos.
+    \item Representar la frecuencia de cada intervalo mediante una barra.
+\end{enumerate}
+
+En el programa, Matplotlib se utiliza para construir y mostrar la representación gráfica.
+
+\textbf{Interpretación:} El histograma permite identificar en qué intervalos se concentran más observaciones y cómo se distribuyen los datos.
+
+\textbf{Archivo del programa:} \texttt{histograma.py}
+
+\\href{https://github.com/evelinespinoza844-byte/Proyecto_Estadistica/blob/main/histograma.py}{Ver código de histograma.py}
+
+\textbf{Gráfica:} La figura correspondiente se genera al ejecutar la opción de histograma del programa. Si se desea mostrarla dentro de este informe, se debe cargar el archivo de imagen generado y utilizar:
+\[
+\texttt{\textbackslash includegraphics[width=0.8\textbackslash textwidth]\{histograma.png\}}
+\]
+
+\subsection{Gráfica de caja y bigote}
+
+La gráfica de caja y bigote resume la distribución de una variable mediante cinco valores: mínimo, primer cuartil, mediana, tercer cuartil y máximo. La caja representa el intervalo entre $Q_1$ y $Q_3$, y la línea dentro de ella representa la mediana.
+
+El rango intercuartílico se calcula mediante:
+\[
+RIC=Q_3-Q_1
+\]
+
+Los límites usuales para identificar posibles valores atípicos son:
+\[
+L_{\mathrm{inf}}=Q_1-1.5(RIC)
+\]
+\[
+L_{\mathrm{sup}}=Q_3+1.5(RIC)
+\]
+
+Los valores fuera de estos límites pueden señalar observaciones atípicas; su identificación no significa necesariamente que sean errores.
+
+\textbf{Procedimiento:}
+\begin{enumerate}
+    \item Ordenar los datos.
+    \item Calcular $Q_1$, la mediana y $Q_3$.
+    \item Determinar el rango intercuartílico.
+    \item Representar la caja entre $Q_1$ y $Q_3$.
+    \item Dibujar los bigotes y señalar posibles valores atípicos.
+\end{enumerate}
+
+\textbf{Interpretación:} La gráfica permite observar la dispersión, la posición de la mediana y la posible presencia de valores atípicos.
+
+\textbf{Archivo del programa:} \texttt{caja\_bigote.py}
+
+\\href{https://github.com/evelinespinoza844-byte/Proyecto_Estadistica/blob/main/caja_bigote.py}{Ver código de caja\\\_bigote.py}
+
+\subsection{Gráfica XY}
+
+La gráfica XY, también llamada diagrama de dispersión, representa pares de observaciones $(x_i,y_i)$ mediante puntos en un plano. Permite observar si existe una tendencia entre dos variables.
+
+\textbf{Procedimiento:}
+\begin{enumerate}
+    \item Seleccionar dos variables.
+    \item Formar pares con las observaciones correspondientes.
+    \item Colocar los valores de $X$ en el eje horizontal.
+    \item Colocar los valores de $Y$ en el eje vertical.
+    \item Representar cada par como un punto.
+\end{enumerate}
+
+\textbf{Interpretación:} La forma de la nube de puntos permite observar tendencias positivas, negativas o ausencia de una tendencia lineal clara. Una asociación visual no demuestra que una variable cause cambios en la otra.
+
+\textbf{Archivo del programa:} \texttt{grafica\_xy.py}
+
+\\href{https://github.com/evelinespinoza844-byte/Proyecto_Estadistica/blob/main/grafica_xy.py}{Ver código de grafica\\\_xy.py}
+
+\subsection{Ajuste de curva lineal}
+
+El ajuste de curva lineal busca representar la tendencia de un conjunto de pares de datos mediante una recta. La recta de mínimos cuadrados tiene la forma:
+\[
+\hat{y}=a+bx
+\]
+
+Donde $a$ es la ordenada al origen, $b$ es la pendiente y $\hat{y}$ es el valor estimado de $Y$.
+
+Los coeficientes se calculan mediante:
+\[
+b=\frac{\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}
+{\sum_{i=1}^{n}(x_i-\bar{x})^2}
+\]
+\[
+a=\bar{y}-b\bar{x}
+\]
+
+\textbf{Procedimiento:}
+\begin{enumerate}
+    \item Calcular las medias de $X$ y $Y$.
+    \item Calcular la pendiente $b$ con las diferencias respecto a las medias.
+    \item Calcular la ordenada al origen $a$.
+    \item Sustituir los valores en la ecuación de la recta.
+    \item Calcular valores estimados mediante $\hat{y}=a+bx$.
+\end{enumerate}
+
+\textbf{Interpretación:} La pendiente indica el cambio estimado de $Y$ por cada unidad que aumenta $X$. El ajuste describe una tendencia lineal y no implica causalidad.
+
+\textbf{Archivo del programa:} \texttt{ajuste\_curva.py}
+
+\\href{https://github.com/evelinespinoza844-byte/Proyecto_Estadistica/blob/main/ajuste_curva.py}{Ver código de ajuste\\\_curva.py}
+
+\subsection{Correlación}
+
+El coeficiente de correlación de Pearson mide la dirección y la intensidad de la relación lineal entre dos variables cuantitativas. Su valor se encuentra entre $-1$ y $1$.
+
+\textbf{Fórmula:}
+\[
+r=\frac{\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})}
+{\sqrt{\sum_{i=1}^{n}(x_i-\bar{x})^2
+\sum_{i=1}^{n}(y_i-\bar{y})^2}}
+\]
+
+\textbf{Interpretación general:}
+\begin{itemize}
+    \item Si $r$ es positivo, la relación lineal tiene dirección positiva.
+    \item Si $r$ es negativo, la relación lineal tiene dirección negativa.
+    \item Si $r$ está cerca de cero, la relación lineal es débil o no se observa claramente.
+    \item Si $r$ está cerca de $1$ o de $-1$, la relación lineal es fuerte.
+\end{itemize}
+
+\textbf{Procedimiento:}
+\begin{enumerate}
+    \item Calcular las medias de ambas variables.
+    \item Calcular las diferencias respecto a cada media.
+    \item Obtener la suma de los productos de las diferencias.
+    \item Calcular las sumas de cuadrados de cada variable.
+    \item Sustituir los resultados en la fórmula.
+\end{enumerate}
+
+\textbf{Importante:} La correlación describe asociación lineal; por sí sola no demuestra una relación de causa y efecto.
+
+\textbf{Archivo del programa:} \texttt{correlacion.py}
+
+\\href{https://github.com/evelinespinoza844-byte/Proyecto_Estadistica/blob/main/correlacion.py}{Ver código de correlacion.py}
+
+\subsection{Matriz de correlación}
+
+La matriz de correlación organiza los coeficientes de correlación entre varias variables. Cada elemento representa la correlación entre una variable y otra. La diagonal principal contiene valores iguales a 1, ya que cada variable tiene correlación perfecta consigo misma.
+
+Para dos variables, la matriz tiene la forma:
+\[
+R=
+\begin{pmatrix}
+1 & r_{XY}\\
+r_{XY} & 1
+\end{pmatrix}
+\]
+
+Donde $r_{XY}$ es el coeficiente de correlación entre $X$ y $Y$.
+
+\textbf{Procedimiento:}
+\begin{enumerate}
+    \item Seleccionar las variables que se desean comparar.
+    \item Calcular el coeficiente de correlación para cada par.
+    \item Colocar los resultados en la matriz.
+    \item Verificar que la diagonal principal sea igual a 1 y que la matriz sea simétrica.
+\end{enumerate}
+
+\textbf{Interpretación:} La matriz facilita la comparación de las relaciones lineales entre las variables seleccionadas. En la versión del programa que utiliza dos variables, se obtiene una matriz de $2\times2$.
+
+\textbf{Archivo del programa:} \texttt{matriz\_correlacion.py}
+
+\\href{https://github.com/evelinespinoza844-byte/Proyecto_Estadistica/blob/main/matriz_correlacion.py}{Ver código de matriz\\\_correlacion.py}
+
+\subsection{Análisis de clusters}
+
+El análisis de clusters es una técnica que agrupa observaciones de acuerdo con su semejanza. En este proyecto se utiliza un procedimiento de agrupamiento por centros, en el que cada dato se asigna al grupo cuyo centro se encuentra más cerca.
+
+Para datos de una sola variable, la distancia entre un dato $x_i$ y el centro $c_j$ se expresa como:
+\[
+d(x_i,c_j)=|x_i-c_j|
+\]
+
+El nuevo centro de cada grupo se calcula mediante la media de los datos asignados:
+\[
+c_j=\frac{1}{n_j}\sum_{x_i\in C_j}x_i
+\]
+
+Donde $C_j$ es el grupo $j$ y $n_j$ es la cantidad de datos que contiene.
+
+\textbf{Procedimiento general:}
+\begin{enumerate}
+    \item Elegir la cantidad de grupos.
+    \item Establecer centros iniciales.
+    \item Asignar cada observación al centro más cercano.
+    \item Recalcular cada centro usando la media de los datos de su grupo.
+    \item Repetir la asignación y el cálculo de centros hasta que los grupos se estabilicen.
+\end{enumerate}
+
+\textbf{Interpretación:} Los grupos reúnen datos con valores similares. Los centros representan el promedio de los datos que pertenecen a cada grupo.
+
+\textbf{Archivo del programa:} \texttt{clusters.py}
+
+\\href{https://github.com/evelinespinoza844-byte/Proyecto_Estadistica/blob/main/clusters.py}{Ver código de clusters.py}
+
+% -------------------------------------------------
+% PERCENTILES
+% -------------------------------------------------
+\section{Percentiles: cuartiles y deciles}
+
+Los percentiles son medidas de posición que dividen un conjunto de datos ordenados en cien partes. Los cuartiles y deciles son formas particulares de dividir la distribución.
+
+\subsection{Cuartiles}
+
+Los cuartiles dividen los datos ordenados en cuatro partes. Se identifican como $Q_1$, $Q_2$ y $Q_3$.
+
+\begin{itemize}
+    \item $Q_1$: primer cuartil; deja aproximadamente el 25\% de los datos por debajo.
+    \item $Q_2$: segundo cuartil; corresponde a la mediana y deja aproximadamente el 50\% por debajo.
+    \item $Q_3$: tercer cuartil; deja aproximadamente el 75\% por debajo.
+\end{itemize}
+
+Una posición utilizada para localizar el cuartil $k$ es:
+\[
+P_{Q_k}=\frac{k(n+1)}{4}, \qquad k=1,2,3
+\]
+
+Si la posición no es entera, se puede interpolar entre los dos datos ordenados que la rodean. Existen distintos métodos de cálculo de cuantiles; por ello, el resultado puede variar ligeramente según el método elegido.
+
+\textbf{Procedimiento:}
+\begin{enumerate}
+    \item Ordenar los datos de menor a mayor.
+    \item Calcular la posición de cada cuartil.
+    \item Identificar el dato correspondiente o interpolar si la posición es decimal.
+    \item Interpretar los valores obtenidos.
+\end{enumerate}
+
+\textbf{Interpretación:} Los cuartiles permiten conocer cómo se distribuyen los datos en cuatro partes y comparar la posición de las observaciones.
+
+\textbf{Archivo del programa:} \texttt{cuartiles.py}
+
+\\href{https://github.com/evelinespinoza844-byte/Proyecto_Estadistica/blob/main/cuartiles.py}{Ver código de cuartiles.py}
+
+\subsection{Deciles}
+
+Los deciles dividen los datos ordenados en diez partes. Se representan como $D_1,D_2,\ldots,D_9$.
+
+En el programa se utiliza una posición basada en índices que comienzan en cero:
+\[
+p_k=\frac{k}{10}(n-1), \qquad k=1,2,\ldots,9
+\]
+Si $p_k$ no es entero, se interpola entre los dos valores ordenados que rodean esa posición.
+
+\textbf{Procedimiento:}
+\begin{enumerate}
+    \item Ordenar los datos de menor a mayor.
+    \item Calcular la posición $p_k$ para cada decil.
+    \item Si la posición es entera, tomar el dato correspondiente.
+    \item Si la posición es decimal, interpolar entre los dos datos cercanos.
+    \item Registrar e interpretar los nueve deciles.
+\end{enumerate}
+
+\textbf{Interpretación:} Los deciles permiten observar la posición relativa de los datos y conocer los puntos que dividen la distribución en diez partes.
+
+\textbf{Archivo del programa:} \texttt{deciles.py}
+
+\\href{https://github.com/evelinespinoza844-byte/Proyecto_Estadistica/blob/main/deciles.py}{Ver código de deciles.py}
+
+% -------------------------------------------------
+% PRUEBAS Y CONCLUSIONES
+% -------------------------------------------------
+\chapter{Pruebas del programa}
+
+El programa se probó utilizando datos ingresados manualmente y registros almacenados en la base de datos. Se verificó el funcionamiento de las opciones para consultar y agregar estudiantes, seleccionar variables y ejecutar los procedimientos estadísticos.
+
+En las pruebas con la base de datos se comprobó el funcionamiento de las medidas de tendencia central, las medidas de dispersión, los histogramas, la gráfica de caja y bigote, los cuartiles, los deciles y el análisis de clusters. También se probaron los procedimientos que requieren dos variables: covarianza, ajuste de curva, correlación, matriz de correlación y gráfica XY.
+
+Los resultados dependen de las variables seleccionadas y de los registros disponibles. Para comprobar un resultado numérico específico, es necesario conservar el conjunto de datos utilizado y aplicar el mismo método de cálculo.
+
+\chapter{Conclusiones}
+
+El desarrollo de este proyecto permitió aplicar diferentes conceptos de estadística descriptiva mediante Python. Se implementaron procedimientos para calcular medidas de tendencia central, dispersión y posición, además de herramientas para analizar la relación entre variables y representar gráficamente los datos.
+
+La incorporación de SQLite permitió almacenar, consultar y agregar registros de estudiantes. También se incluyó la posibilidad de ingresar datos independientes para realizar cálculos sin guardarlos en la base de datos.
+
+Las pruebas realizadas permitieron comprobar el funcionamiento de las opciones del programa. En conjunto, el proyecto muestra cómo la programación puede facilitar la organización, el cálculo y la interpretación de información estadística.
+
+\end{document}
